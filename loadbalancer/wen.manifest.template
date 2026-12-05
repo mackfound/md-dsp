@@ -1,0 +1,18 @@
+libos.entrypoint = "/{{ entry }}"
+loader.log_level = "error"
+loader.env.LD_LIBRARY_PATH = "/lib"
+
+# development only for cmdline argument testing
+loader.insecure__use_cmdline_argv = true
+
+fs.mounts = [
+  { path = "/lib",   uri = "file:{{ gramine.runtimedir() }}" },
+  { path = "/{{ entry }}", uri = "file:{{ entry }}" },
+]
+
+# ignored by gramine-direct; used once you move to gramine-sgx
+sgx.debug = true
+sgx.trusted_files = [
+  "file:{{ entry }}",
+  "file:{{ gramine.runtimedir() }}/",
+]

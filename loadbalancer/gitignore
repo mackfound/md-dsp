@@ -1,0 +1,7 @@
+# build outputs and generated Gramine files; regenerate from source + wen.manifest.template
+server
+client
+*.manifest
+*.manifest.sgx
+*.sig
+__pycache__/
