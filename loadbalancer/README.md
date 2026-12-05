@@ -19,15 +19,14 @@ a proof of concept for a Warden Enclave (WEN) quitting a multi-WEN pool, followi
 * header: `msg_type`, `sender`, `len`, all `uint32_t`. `len` is the size of the payload that follows.
 * payloads: `quit_payload { reason }` and `ack_payload { status }`.
 * each message is sent as two writes, the header then the payload, and read back with two exact-length reads.
-* where an enum has an unset value, it is 0, so a zeroed field is never read as valid (the message types start at 1).
 
 the server checks in this order: type, then `len`, then membership, then it reads the payload. The membership list is changed only after every check passes.
 
 ## build and run
 
 ```
-gcc -Wall -o server server.c
-gcc -Wall -o client client.c
+gcc -o server server.c
+gcc -o client client.c
 gramine-manifest -Dentry=server wen.manifest.template server.manifest
 gramine-manifest -Dentry=client wen.manifest.template client.manifest
 ```
